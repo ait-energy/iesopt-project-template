@@ -30,13 +30,11 @@ using JuMP
 # Tips
 # - Check out example 18_addons.iesopt.yaml for the use of addons and variables for addons
 
-#get the complete config 
 function initialize!(model::JuMP.Model, config::Dict{String, Any})
     @info "[EEDOneYear2028] Initializing"
     return true
 end
 
-#construct the constraints
 function construct_constraints!(model::JuMP.Model, config::Dict{String, Any})
     JuMP.@variable(model, x, Bin)
     JuMP.@variable(model, y, Bin)

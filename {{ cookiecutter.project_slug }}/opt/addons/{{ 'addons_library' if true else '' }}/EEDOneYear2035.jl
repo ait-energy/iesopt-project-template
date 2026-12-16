@@ -5,8 +5,8 @@ using JuMP
 
 # Addon which enforces EED constraints for efficienct district heating systems that need to be met by 2035:
 # - 50% of the heat demand must be covered by renewable energy sources (RES), waste heat (WH) or both   
-# - OR 50% of the heat demand must be covered by RES, WH and/or high efficiency cogenerated heat (HECGH) with at 
-#   least 5% from RES
+# - OR 80% of the heat demand must be covered by RES, WH and/or high efficiency cogenerated heat (HECGH) with at 
+#   least 35% from RES
 
 # Necessary
 # - Loading the addon in the config 
@@ -78,6 +78,7 @@ function construct_constraints!(model::JuMP.Model, config::Dict{String, Any})
      
 end   
 
+# Functions for getting heat output from sources tagged (can be either a profile or a unit)
 function get_heat_out(component::Profile)
     return sum(component.exp.value)
 end
