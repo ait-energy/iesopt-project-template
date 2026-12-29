@@ -15,10 +15,6 @@ if __name__ == "__main__":
     subprocess.run(
         ["git", "commit", "--message", "chore(cookiecutter): initial commit", "--quiet"]
     )
-    # add pre-commit and iesopt dependencies
-    # subprocess.run(["uv", "tool", "install", "pre-commit", "--with", "pre-commit-uv"])
-    subprocess.run(["uv", "pip", "install", "pre-commit"])
-    subprocess.run(["uv", "run", "pre-commit", "install"])
     subprocess.run(["uv", "run", "python", "-c", "import iesopt"])
     subprocess.run(["git", "add", "."])
     subprocess.run(
@@ -26,7 +22,7 @@ if __name__ == "__main__":
             "git",
             "commit",
             "--message",
-            "chore(cookiecutter): initialize pre-commit and iesopt dependencies",
+            "chore(cookiecutter): initialize iesopt dependencies",
             "--quiet",
         ]
     )
